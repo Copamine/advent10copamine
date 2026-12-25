@@ -170,7 +170,7 @@ audio.onplay = () => {
         analyzer.connect(audioCtx.destination);
 
         analyzer.fftSize = 128;
-        analyzer.smoothingTimeConstant = 0.75;
+        analyzer.smoothingTimeConstant = .9;
         data = new Uint8Array(analyzer.frequencyBinCount);
     }
 
