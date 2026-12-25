@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>tre....</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <h1>send me messages... WITH AN AUDIO VISUALIZER!!! :&rpar;</h1>
+        <p id="count">0 messages so far</p>
+        <br>
+        <p>hi guys i make visualizer</p>
+        <p>it will be cool visualizer</p>
+        <p><b>IF</b></p>
+        <p>you make it a cool visualizer</p>
+        <br>
+        <p>okay have fun</p>
+        <p id="hint" hidden>tap the visualizer where you want to make it cool (preferably put it at the bottom. its kinda messy but its the best i could do)</p>
+        <div id="tree">
+            <input type="file" id="file" accept="audio/*">
+            <br>
+            <audio id="audio" controls></audio>
+            <canvas id="canvas" width="800" height="300"></canvas>
+        </div>
+        <button id="hangButton">make the visualizer cool... or else...</button>
+        <button id="cancelButton" class="outline" hidden>cancel &gt;:&lpar;</button>
+        <dialog id="writeBox">
+            <form id="form">
+                <h2>make it cool</h2>
+        
+                <p>pick an awesome ornament:</p>
+                <div id="picker">
+                    <label><input type="radio" name="gift" value="gift1.png" checked><img src="gift1.png" alt="Gift 1"></label>
+                    <label><input type="radio" name="gift" value="gift2.png"><img src="gift2.png" alt="Gift 2"></label>
+                    <label><input type="radio" name="gift" value="gift3.png"><img src="gift3.png" alt="Gift 3"></label>
+                </div>
+        
+                <label for="nameInput" class="label">your name</label>
+                <br>
+                <input id="nameInput" type="text" maxlength="30" required>
+                <br>
+                <label for="messageInput" class="label">your message</label>
+                <br>
+                <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+        
+                <p class="note">everyone who visits this page can read your message, so uh dont share private info</p>
+        
+                <button type="submit">hang awesome ornament</button>
+                <button type="button" id="formCancel" class="outline">cancel</button>
+            </form>
+        </dialog>
+        <dialog id="readBox">
+            <img id="readGift" alt="" width="80">
+            <p id="readMessage"></p>
+            <p id="readName" class="note"></p>
+            <button id="closeButton" class="outline">close</button>
+        </dialog>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

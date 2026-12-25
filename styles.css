@@ -1,0 +1,90 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgb(200, 111, 241);
+    padding: 10px;
+    margin: 10px;
+    text-align: center;
+    font-size: 18px;
+}
+
+button {
+    border-radius: 10%;
+    border-color: rgb(200, 111, 241);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+#tree {
+    position: relative;
+    width: fit-content;
+    margin: 16px auto;
+}
+
+#treeImage {
+    display: block;
+    width: 300px;
+    max-width: 80vw;
+    height: auto;
+}
+
+#tree.placing {
+    outline: 3px dashed gold;
+}
+
+.outline {
+    background: transparent;
+    color: inherit;
+}
+
+.gift {
+    position: absolute;
+    width: 10%;
+    translate: -50% -50%;
+    scale: 1;
+}
+
+.gift:hover {
+    scale: 1.2;
+}
+
+#tree.placing .gift {
+    pointer-events: none;
+}
+
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    width: 100px;
+    height: 100px;
+    padding: 4px;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#picker input:checked + img {
+    border-color: green;
+    background: #e5f3e9;
+}
+
+#writeBox {
+    border-radius: 10%;
+    text-align: center;
+}
+
+.label {
+    text-decoration: underline;
+}
