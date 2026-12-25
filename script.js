@@ -87,12 +87,19 @@ tree.addEventListener("click", function (event) {
     if (!placing) return;
 
     const box = tree.getBoundingClientRect();
-    tapX = Math.round((event.clientX - box.left) / box.width * 100);
-    tapY = Math.round((event.clientY - box.top) / box.height * 100);
+    const relX = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+    const rawRelY = (event.clientY - box.top) / box.height;
+
+    const minY = 0.99; // bottom 10% strip (0.92 for bottom 8%, 0.85 for bottom 15%)
+    const clampedRelY = Math.min(1, Math.max(minY, rawRelY));
+
+    tapX = Math.round(relX * 100);
+    tapY = Math.round(clampedRelY * 100);
 
     stopPlacing();
     writeBox.showModal();
 });
+
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -127,7 +134,6 @@ let audioCtx;
 let analyzer;
 let data;
 let frameId = null;
-let blankTimer = null;
 
 function drawBlank() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -154,9 +160,6 @@ file.onchange = () => {
 };
 
 audio.onplay = () => {
-    clearTimeout(blankTimer);
-    blankTimer = null;
-
     if (!audioCtx) {
         audioCtx = new AudioContext();
 
@@ -167,7 +170,7 @@ audio.onplay = () => {
         analyzer.connect(audioCtx.destination);
 
         analyzer.fftSize = 128;
-        analyzer.smoothingTimeConstant = 0.6;
+        analyzer.smoothingTimeConstant = 0.75;
         data = new Uint8Array(analyzer.frequencyBinCount);
     }
 
@@ -183,8 +186,7 @@ audio.addEventListener("pause", function () {
         frameId = null;
     }
 
-    clearTimeout(blankTimer);
-    blankTimer = setTimeout(drawBlank, 1000);
+    drawBlank();
 });
 
 function draw() {
@@ -220,7 +222,8 @@ function draw() {
         const barTopInTree = canvasBottomInTree - barCssHeight;
 
         const restCenterY = item.el.offsetTop;
-        const deltaY = Math.min(0, barTopInTree - restCenterY);
+        const maxDrop = canvasBottomInTree - restCenterY;
+        const deltaY = Math.min(maxDrop, barTopInTree - restCenterY);
 
         item.el.style.translate = `calc(-50%) calc(-50% + ${deltaY}px)`;
     }

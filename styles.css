@@ -29,8 +29,15 @@ button {
     height: auto;
 }
 
-#tree.placing {
+#tree.placing::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1%;
     outline: 3px dashed gold;
+    pointer-events: none;
 }
 
 .outline {
@@ -42,11 +49,11 @@ button {
     position: absolute;
     width: 10%;
     translate: -50% -50%;
-    scale: 1;
+    scale: .5;
 }
 
 .gift:hover {
-    scale: 1.2;
+    scale: 1;
 }
 
 #tree.placing .gift {
